@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Cyber Holographic Dashboard</title>
+
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap">
+   <link rel="stylesheet" href="{% static 'assets/plugins/bootstrap/css/bootstrap.min.css' %}">
+   <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome/css/all.min.css' %}">
+
+   <style>
+      body {
+         margin: 0;
+         font-family: "Orbitron", sans-serif;
+         background: #000013;
+         color: white;
+         overflow-x: hidden;
+      }
+
+      /* 🔹 Animated Neon Grid Background */
+      .grid {
+         position: fixed;
+         width: 100%;
+         height: 100%;
+         z-index: -2;
+         background:
+            linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+         background-size: 40px 40px;
+         animation: gridMove 12s linear infinite;
+      }
+
+      @keyframes gridMove {
+         from {
+            transform: translateY(0);
+         }
+
+         to {
+            transform: translateY(40px);
+         }
+      }
+
+      /* 🔹 Floating Neon Orbs */
+      .orb {
+         position: fixed;
+         width: 350px;
+         height: 350px;
+         border-radius: 50%;
+         background: radial-gradient(circle, rgba(0, 200, 255, 0.5), transparent 70%);
+         animation: float 6s infinite ease-in-out alternate;
+         filter: blur(50px);
+         z-index: -1;
+      }
+
+      .orb:nth-child(1) {
+         top: -50px;
+         left: -50px;
+      }
+
+      .orb:nth-child(2) {
+         bottom: -50px;
+         right: -50px;
+      }
+
+      @keyframes float {
+         from {
+            transform: translateY(0);
+         }
+
+         to {
+            transform: translateY(50px);
+         }
+      }
+
+      /* 🔹 Futuristic Glass Header */
+      .header {
+         background: rgba(5, 13, 34, 0.55);
+         backdrop-filter: blur(18px);
+         border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+         box-shadow: 0 0 25px rgba(0, 255, 255, 0.35);
+         padding: 12px 30px;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+      }
+
+      /* 🔹 Sidebar: Holographic Glass */
+      .sidebar {
+         width: 260px;
+         position: fixed;
+         top: 70px;
+         bottom: 0;
+         background: rgba(5, 13, 34, 0.55);
+         backdrop-filter: blur(25px);
+         border-right: 1px solid rgba(0, 255, 255, 0.4);
+         box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+         transition: 0.3s;
+      }
+
+      .sidebar-menu ul li a {
+         color: white;
+         padding: 14px 20px;
+         border-radius: 10px;
+         font-weight: 500;
+         display: flex;
+         align-items: center;
+         gap: 12px;
+         transition: 0.4s;
+      }
+
+      .sidebar-menu ul li a:hover,
+      .sidebar-menu ul li.active a {
+         background: rgba(0, 255, 255, 0.22);
+         color: #00eaff;
+         box-shadow: 0 0 12px rgba(0, 255, 255, 0.45);
+         transform: translateX(6px);
+      }
+
+      /* 🔹 Dashboard Glass Cards */
+      .dashboard-card {
+         background: rgba(5, 13, 34, 0.55);
+         backdrop-filter: blur(10px);
+         border-radius: 20px;
+         padding: 25px;
+         margin: 20px;
+         box-shadow: 0 0 28px rgba(0, 255, 255, 0.25);
+         border: 1px solid rgba(0, 255, 255, 0.3);
+         transition: 0.4s;
+      }
+
+      .dashboard-card:hover {
+         transform: translateY(-5px);
+         box-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+      }
+
+      /* 🔹 Neon Buttons */
+      .btn-primary {
+         background: linear-gradient(135deg, #00eaff, #0051ff);
+         border: none;
+         border-radius: 25px;
+         padding: 10px 32px;
+         font-weight: 600;
+         color: white;
+         box-shadow: 0 0 18px rgba(0, 255, 255, 0.55);
+      }
+
+      .btn-primary:hover {
+         transform: translateY(-3px);
+         box-shadow: 0 0 28px rgba(0, 255, 255, 0.85);
+      }
+   </style>
+</head>
+
+<body>
+   <!-- 🔹 Background Animations -->
+   <div class="grid"></div>
+   <div class="orb"></div>
+   <div class="orb"></div>
+
+   <div class="main-wrapper">
+
+      <!-- 🔹 Header -->
+      <div class="header">
+         <div class="header-left">
+            <a href="#" class="logo">
+               <img src="{% static 'assets/img/logo.png' %}" alt="Logo" height="45">
+            </a>
+         </div>
+
+         <div class="top-nav-search">
+            <form>
+               <input type="text"
+                  style="border-radius:30px; padding:9px 18px; background:rgba(0,255,255,0.08); border:1px solid rgba(0,255,255,0.25); color:#00eaff;"
+                  placeholder="Search...">
+               <button type="submit"
+                  style="background:linear-gradient(135deg,#00eaff,#0051ff); border:none; padding:8px 14px; border-radius:50%;">
+                  <i class="fas fa-search"></i>
+               </button>
+            </form>
+         </div>
+
+         <ul class="nav user-menu">
+            <li class="nav-item dropdown has-arrow">
+               <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                  <img class="rounded-circle" src="{% static 'assets/img/profiles/avatar-01.jpg' %}" width="32"
+                     alt="User">
+                  <span class="ml-2">{{ user.username }}</span>
+               </a>
+               <div class="dropdown-menu">
+                  <a class="dropdown-item" href="profile.html">My Profile</a>
+                  <a class="dropdown-item" href="inbox.html">Settings</a>
+                  <a class="dropdown-item" href="{% comment %}{% url 'logout' %}{% endcomment %}">Logout</a>
+               </div>
+            </li>
+         </ul>
+      </div>
+
+      <!-- 🔹 Sidebar -->
+      <div class="sidebar">
+         <div class="sidebar-inner slimscroll">
+            <div class="sidebar-menu">
+               <ul>
+                  <li class="menu-title text-center text-light">Main Navigation</li>
+                  <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                  <li><a href="student-dashboard.html"><i class="fas fa-users"></i> Students</a></li>
+                  <li><a href="teacher-dashboard.htm"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                  <li><a href="{% url 'solve' %}"><i class="fas fa-lightbulb"></i> Solve</a></li>
+               </ul>
+            </div>
+         </div>
+      </div>
+
+      <!-- 🔹 Main Content -->
+      <div style="margin-left:280px; padding:40px;">
+         <div class="dashboard-card">
+            <h3>Welcome, {{ user.username }} 👋</h3>
+            <p>Your holographic control panel is ready.</p>
+            <button class="btn btn-primary">Explore Now</button>
+         </div>
+      </div>
+
+   </div>
+</body>
+
+</html>

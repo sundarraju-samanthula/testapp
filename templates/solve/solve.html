@@ -1,0 +1,64 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block body %}
+
+<link rel="stylesheet" href="{% static 'assets/css/neon-dashboard.css' %}">
+
+<div class="page-wrapper neon-bg">
+    <div class="content container-fluid">
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Header -->
+            <div class="neon-header">
+                <h3 class="neon-title">💻 Cyberpunk Code Editor</h3>
+                <p class="neon-subtitle">Write • Compile • View Output</p>
+            </div>
+
+            <!-- Mode Selector -->
+            <div class="text-right mb-4">
+                <select name="mode" id="mode" class="neon-select" onchange="this.form.submit()">
+                    <option value="C" {% if selected_mode=="C" %}selected{% endif %}>C / C++</option>
+                    <option value="Java" {% if selected_mode=="Java" %}selected{% endif %}>Java</option>
+                    <option value="Python" {% if selected_mode=="Python" %}selected{% endif %}>Python</option>
+                </select>
+            </div>
+
+            <!-- Split Panels -->
+            <div class="row">
+
+                <!-- Left: Editor Panel -->
+                <div class="col-md-6 d-flex">
+                    <div class="glass-effect neon-panel flex-fill">
+                        <div class="panel-header">
+                            <h4>✍️ Write Code</h4>
+                        </div>
+                        <div class="panel-body">
+                            <textarea name="text_input" class="neon-textarea">{{ text_input }}</textarea>
+
+                            <button type="submit" class="neon-btn mt-3">
+                                🚀 Run Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Output Panel -->
+                <div class="col-md-6 d-flex">
+                    <div class="glass-effect neon-panel flex-fill">
+                        <div class="panel-header">
+                            <h4>📤 Output</h4>
+                        </div>
+                        <div class="panel-body output-panel">
+                            {{ output_text|default:"<span class='placeholder-text'>💡 Your output will appear
+                                here...</span>" }}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

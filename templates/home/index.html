@@ -1,0 +1,115 @@
+{% extends 'Home/base.html' %}
+{% load static %}
+{% block body %}
+
+<link rel="stylesheet" href="{% static 'assets/css/neon-dashboard.css' %}">
+
+<div class="page-wrapper neon-bg">
+   <div class="content container-fluid">
+
+      <!-- Futuristic Welcome -->
+      <div class="neon-header">
+         <h3 class="neon-title">🚀 Welcome, Admin</h3>
+         <p class="neon-subtitle">Cyberpunk Analytics Dashboard</p>
+      </div>
+
+      <!-- Animated Status Cards -->
+      <div class="row neon-card-wrapper">
+
+         {% for icon, count, label, color in cards %}
+         <div class="col-xl-3 col-sm-6 col-12">
+            <div class="neon-card glass-effect {{ color }}">
+               <div class="card-content">
+                  <i class="{{ icon }} neon-icon"></i>
+                  <h3 class="neon-number">{{ count }}</h3>
+                  <p class="neon-label">{{ label }}</p>
+               </div>
+            </div>
+         </div>
+         {% endfor %}
+
+      </div>
+
+      <!-- Charts -->
+      <div class="row mt-4">
+         <div class="col-md-6">
+            <div class="neon-chart glass-effect">
+               <h4>📈 Revenue Analytics</h4>
+               <div id="apexcharts-area"></div>
+            </div>
+         </div>
+
+         <div class="col-md-6">
+            <div class="neon-chart glass-effect">
+               <h4>🎓 Students Growth</h4>
+               <div id="bar"></div>
+            </div>
+         </div>
+      </div>
+
+      <!-- Star Students & Activity -->
+      <div class="row mt-4">
+         <div class="col-md-6">
+            <div class="neon-table glass-effect">
+               <h4>🌟 Star Students</h4>
+               <table class="table neon-table-dark">
+                  <thead>
+                     <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th class="text-center">Marks</th>
+                        <th class="text-center">Percentage</th>
+                        <th class="text-right">Year</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for student in students %}
+                     <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td class="text-center">{{ student.marks }}</td>
+                        <td class="text-center">{{ student.percent }}%</td>
+                        <td class="text-right">{{ student.year }}</td>
+                     </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+
+         <div class="col-md-6">
+            <div class="neon-activity glass-effect">
+               <h4>🔥 Recent Student Activity</h4>
+               <ul class="activity-feed">
+                  {% for act in activities %}
+                  <li class="feed-item">
+                     <div class="feed-date">{{ act.date }}</div>
+                     <span><strong>{{ act.name }}</strong> {{ act.action }} <em>{{ act.event }}</em></span>
+                  </li>
+                  {% endfor %}
+               </ul>
+            </div>
+         </div>
+      </div>
+
+      <!-- Social Stats -->
+      <div class="row mt-4">
+         {% for icon, value, label in social %}
+         <div class="col-xl-3 col-sm-6 col-12">
+            <div class="neon-social glass-effect">
+               <i class="{{ icon }}"></i>
+               <h6>{{ value }}</h6>
+               <p>{{ label }}</p>
+            </div>
+         </div>
+         {% endfor %}
+      </div>
+
+   </div>
+
+   <footer class="neon-footer">
+      <p>© 2024 Dreamguys. Designed in Cyberpunk Neon Style</p>
+   </footer>
+</div>
+
+{% endblock %}

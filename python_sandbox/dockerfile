@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+
+# Prevent Python from creating .pyc files
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Add a non-root user for safety
+RUN useradd -m sandboxuser
+USER sandboxuser
+
+# Working directory
+WORKDIR /sandbox
+
+# Timeout package (optional)
+RUN pip install timeout-decorator
+
+CMD ["python3", "program.py"]

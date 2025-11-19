@@ -1,0 +1,66 @@
+/* === EDITOR PAGE ADDITIONS === */
+
+.neon-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 0, 255, 0.4);
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: #fff;
+    backdrop-filter: blur(12px);
+    text-shadow: 0 0 5px magenta;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.neon-textarea {
+    width: 100%;
+    height: 65vh;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    color: #ffb3ff;
+    font-size: 16px;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05), 0 0 20px rgba(255, 0, 255, 0.2);
+    resize: none;
+}
+
+.neon-textarea:focus {
+    outline: none;
+    border-color: #ff00f7;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+}
+
+.neon-btn {
+    background: linear-gradient(45deg, #ff00f7, #8800ff);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.neon-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.85);
+}
+
+.output-panel {
+    height: 72vh;
+    overflow-y: auto;
+    color: #d8b4fe;
+    font-size: 15px;
+    white-space: pre-wrap;
+    padding: 15px;
+    background: rgba(10, 10, 20, 0.4);
+    border-radius: 10px;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.06);
+}
+
+.placeholder-text {
+    opacity: 0.6;
+    font-style: italic;
+}

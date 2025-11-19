@@ -1,0 +1,16 @@
+FROM debian:stable-slim
+
+# Install GCC and timeout tool
+RUN apt update && apt install -y gcc g++ make time
+
+# Create a working directory
+WORKDIR /runner
+
+# Add a user for safety
+RUN useradd -m safeuser
+
+# Switch to non-root
+USER safeuser
+
+# Default command
+CMD ["bash"]
